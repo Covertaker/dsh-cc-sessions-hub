@@ -368,7 +368,7 @@ check(
   const id = randomUUID()
   const runtime = runtimeFor(id, { id, cwd: dir })
   const snapshot = runtime.snapshot()
-  check('新会话默认 auto + xhigh', snapshot.mode === 'auto' && snapshot.effort === 'xhigh', `${snapshot.mode}/${snapshot.effort}`)
+  check('新会话默认 auto + max', snapshot.mode === 'auto' && snapshot.effort === 'max', `${snapshot.mode}/${snapshot.effort}`)
   await runtime.dispose()
 }
 /* 6. features added after the second acceptance round */

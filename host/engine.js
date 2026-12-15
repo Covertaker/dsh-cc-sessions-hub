@@ -171,7 +171,7 @@ export class Runtime {
     this.model = null
     // Panel defaults; a user pick or the CLI's init can override them.
     this.mode = 'auto'
-    this.effort = 'xhigh'
+    this.effort = 'max'
     this.hooksSeen = 0
     this.inFlight = false
     this.interrupted = false

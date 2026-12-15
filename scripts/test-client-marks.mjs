@@ -105,6 +105,15 @@ function findByButton(tree, label) {
   return hit
 }
 
+/** 图标按钮没有文字标签，按 title 定位——改了图标也不能把入口弄丢。 */
+function findByTitle(tree, title) {
+  let hit = null
+  walk(tree, (node) => {
+    if (!hit && node.type === 'button' && node.props?.title === title) hit = node
+  })
+  return hit
+}
+
 function findInput(tree, predicate) {
   let hit = null
   walk(tree, (node) => {
@@ -149,9 +158,9 @@ function render() {
 }
 
 function openEditor() {
-  // 新行结构：⋯ 展开详情，详情里才出现「标签与备注」；已展开时不要再点（会收起）
+  // 新行结构：行尾的展开按钮打开详情，详情里才出现「标签与备注」；已展开时不要再点（会收起）
   if (!findByButton(tree, '标签与备注')) {
-    findByButton(tree, '⋯').props.onClick({ stopPropagation() {} })
+    findByTitle(tree, '展开详情').props.onClick({ stopPropagation() {} })
     render()
   }
   const edit = findByButton(tree, '标签与备注')
@@ -210,13 +219,13 @@ props.row = { ...baseRow, meta: { favorite: false, tags: [], note: '' } }
 store = []
 cursor = 0
 render()
-const pencil = findByButton(tree, '✎')
-check('重命名：行内有 ✎ 入口', Boolean(pencil))
+const pencil = findByTitle(tree, '重命名')
+check('重命名：行内有铅笔入口', Boolean(pencil))
 if (pencil) {
   pencil.props.onClick({ stopPropagation() {} })
   render()
   const nameInput = findInput(tree, (p) => p.className === 'ccs-name-input')
-  if (!nameInput) throw new Error('点 ✎ 后没有出现改名输入框')
+  if (!nameInput) throw new Error('点铅笔后没有出现改名输入框')
   nameInput.props.onChange({ target: { value: '新名字' } })
   render()
   findInput(tree, (p) => p.className === 'ccs-name-input').props.onKeyDown({ key: 'Enter', preventDefault() {} })
@@ -227,7 +236,7 @@ if (pencil) {
     JSON.stringify(lastRename),
   )
 } else {
-  check('重命名：请求体正确', false, '没有 ✎ 入口')
+  check('重命名：请求体正确', false, '没有铅笔入口')
 }
 
 /* 面板外壳：data 为空时也要能渲染出侧栏（收藏入口）与空状态。 */
