@@ -55,8 +55,8 @@ await writeFile(join(dir, 't', 'subagents', 'agent-a.jsonl'), '')
 check('子代理计数：列表徽标', (await countSubagents(transcript)) === 1, '1 meta')
 check('子代理计数：无目录返回 0', (await countSubagents(join(dir, 'none.jsonl'))) === 0)
 check(
-  'CLI 版本警示：测试版不提示',
-  ccVersionWarning('2.1.323') === '' && ccVersionWarning('2.1.325') === '',
+  'CLI 版本警示：已验证版本不提示',
+  ccVersionWarning('2.1.323') === '' && ccVersionWarning('2.1.325') === '' && ccVersionWarning('2.1.332') === '',
 )
 check('CLI 版本警示：异常版本提示', ccVersionWarning('2.1.400').includes('未在本插件验证'))
 

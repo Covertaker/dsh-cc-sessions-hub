@@ -3224,6 +3224,13 @@ window.__ModuleLoader__.load({
       const [attachments, setAttachments] = React.useState([])
       const [processingImages, setProcessingImages] = React.useState(0)
       const [streamEpoch, setStreamEpoch] = React.useState(0)
+      const [warnDismissed, setWarnDismissed] = React.useState(() => {
+        try {
+          return String(localStorage.getItem('ccs-cli-warning-dismissed') || '')
+        } catch {
+          return ''
+        }
+      })
       const listRef = React.useRef(null)
       const fileRef = React.useRef(null)
       const stickRef = React.useRef(true)
@@ -3840,7 +3847,7 @@ window.__ModuleLoader__.load({
               )
             : null,
         ),
-        snap?.versionWarning
+        snap?.versionWarning && warnDismissed !== String(snap?.ccVersion || snap.versionWarning)
           ? h(
               'div',
               {
@@ -3850,9 +3857,40 @@ window.__ModuleLoader__.load({
                   color: T.warn,
                   background: T.layer1,
                   borderBottom: `${HAIRLINE} solid ${T.line}`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
                 },
               },
-              snap.versionWarning,
+              h('span', { style: { flex: '1 1 auto' } }, snap.versionWarning),
+              h(
+                'button',
+                {
+                  type: 'button',
+                  title: '这个版本不再提示',
+                  onClick: () => {
+                    const key = String(snap?.ccVersion || snap.versionWarning)
+                    try {
+                      localStorage.setItem('ccs-cli-warning-dismissed', key)
+                    } catch {
+                      /* storage unavailable: dismiss for this view only */
+                    }
+                    setWarnDismissed(key)
+                  },
+                  style: {
+                    appearance: 'none',
+                    border: 'none',
+                    background: 'transparent',
+                    color: T.warn,
+                    fontFamily: 'inherit',
+                    fontSize: 11.5,
+                    cursor: 'pointer',
+                    textDecoration: 'underline',
+                    whiteSpace: 'nowrap',
+                  },
+                },
+                '知道了',
+              ),
             )
           : null,
         showSettings

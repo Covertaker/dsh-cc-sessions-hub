@@ -26,7 +26,7 @@ const IDLE_DISPOSE_MS = 30 * 60 * 1000
 const MAX_INPUT_CHARS = 4_000
 
 /** CLI versions this plugin was tested against (SDK 0.3.323; macOS + Windows). */
-export const TESTED_CC_VERSIONS = new Set(['2.1.323', '2.1.325'])
+export const TESTED_CC_VERSIONS = new Set(['2.1.323', '2.1.325', '2.1.332'])
 
 export function ccVersionWarning(version) {
   const value = String(version ?? '').trim().replace(/^v/i, '').split(/\s+/)[0]
